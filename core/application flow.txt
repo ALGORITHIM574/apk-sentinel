@@ -1,0 +1,14 @@
+APK Sentinel
+Android APK Static Analysis & Threat Detection
+
+APK validation
+
+Manifest and permission analysis
+
+DEX code inspection
+
+Network indicator detection
+
+YARA signature detection
+
+Threat scoring and reportin
