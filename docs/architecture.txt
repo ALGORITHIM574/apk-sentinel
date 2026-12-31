@@ -1,0 +1,94 @@
+# APK Sentinel — Architecture Decisions
+
+## Project Overview
+
+APK Sentinel is a Python-based command-line tool designed to inspect Android APK files for suspicious indicators and potentially malicious behaviour.
+
+The initial version will focus on static analysis.
+
+## Decision 001: Programming Language
+
+**Decision:** Python.
+
+**Reason:** Python provides useful libraries for archive handling, binary analysis, pattern matching, and security automation.
+
+**Status:** Accepted.
+
+## Decision 002: Application Type
+
+**Decision:** Command-line interface (CLI).
+
+**Reason:** A CLI keeps the first version focused on the analysis engine rather than graphical interface development.
+
+**Status:** Accepted.
+
+## Decision 003: APK Processing
+
+**Decision:** Process APK contents in memory rather than permanently extracting their contents to disk.
+
+**Reason:** This reduces the need to store potentially harmful APK contents on the user's machine.
+
+**Trade-off:** Memory consumption must be controlled, especially when processing large APK files.
+
+**Status:** Accepted — implementation requires further development.
+
+## Decision 004: Analysis Approach
+
+**Decision:** Begin with static analysis.
+
+**Reason:** Static analysis allows APK contents to be inspected without executing the application.
+
+**Planned analysis areas:**
+- Network indicators such as URLs and IP addresses.
+- Android manifest permissions and components.
+- Suspicious code and API patterns.
+- YARA signature matching.
+
+**Status:** Accepted.
+
+## Decision 005: Modular Architecture
+
+**Decision:** Separate the application into acquisition, validation, extraction, analysis, threat scoring, and reporting modules.
+
+**Reason:** Each module should have a clearly defined responsibility. This makes the project easier to test, maintain, and extend.
+
+**Status:** Accepted.
+
+## Decision 006: Archive Resource Protection
+
+Decision:
+Introduce resource limits when validating APK archives.
+
+Protections:
+- Maximum input size: 2 GB.
+- Maximum total uncompressed size: 3 GB.
+- Maximum archive entries: 20,000.
+- Maximum individual entry size: 1 GB.
+
+Reason:
+Protect the scanner against excessively large archives and
+reduce the risk of resource exhaustion.
+
+Trade-offs:
+Some legitimate APKs may exceed these initial limits.
+Metadata-based limits cannot guarantee safe decompression.
+
+Status:
+Implemented as initial safeguards.
+Further streaming and processing controls are planned.
+
+## Decision 007: APK Structure Validation
+
+Decision:
+Require AndroidManifest.xml and at least one DEX file.
+
+Reason:
+A ZIP archive alone does not establish that a file
+has the expected basic Android APK structure.
+
+Limitation:
+This does not fully authenticate an APK or verify
+its signing certificate.
+
+Status:
+Implemented.
